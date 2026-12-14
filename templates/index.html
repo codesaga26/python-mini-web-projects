@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello!!</title>
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing: border-box;
+        }
+        body{
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            justify-content: center;
+            align-items: center;
+        }
+        label{
+            display: block;
+            font-size: 18px;
+            margin-bottom: 8px
+        }
+        input, button{
+            padding: 4px;
+            border-radius: 6px;
+            font-size: 17px;
+            outline: 2px solid lightblue;
+            border: none;
+        }
+        input:focus{
+            outline: 2px solid  #3a60b2;;
+        }
+        button:focus-visible{
+            outline: 2px solid  #3a60b2;
+            outline-offset: 2px;
+        }
+        button:hover{
+            color: whitesmoke;
+            background-color: #3a60b2;
+        }
+        p{
+            font-size: 18px;
+        }
+        .error{
+            color: crimson;
+        }
+        .success{
+            color: seagreen
+        }
+    </style>
+</head>
+<body>
+    <form action="{{ url_for('greet') }}" method="post">
+        <label for="name">Your Name: </label>
+        <input type="text" id="name" placeholder="Enter your name" name="name" required>
+        <button type="submit">Submit</button>
+    </form>
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+        <p class="{{ category }}"> {{ message }} </p>
+    {% endfor %}
+</body>
+</html>
