@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+{% for category, message in get_flashed_messages(with_categories=true) %}
+    <p class="flash {{ category }}">{{ message }}</p>
+{% endfor %}
+
+{% set total = tasks|length %}
+{% set done = tasks|selectattr('isCompleted')|list|length %}
+{% set pct = (done * 100 // total) if total else 0 %}
+
+<section class="progress">
+    <div class="progress-meta"><span>Progress</span><span>{{ done }}/{{ total }}</span></div>
+    <div class="bar"><span style="--p: {{ pct }}%"></span></div>
+</section>
+
+<section class="task-section">
+    {% if tasks %}
+    <ol class="task-list">
+        {% for task in tasks %}
+            <li class="task-item{% if task.isCompleted %} completed{% endif %}" style="--i: {{ loop.index0 }}">
+                <span class="task-title">{{ task.title }}</span>
+                <div class="task-actions">
+                    <form class="complete-form" data-done="{{ 'true' if task.isCompleted else 'false' }}" action="{{ url_for('complete', id=task.id) }}" method="post">
+                        <button type="submit" class="btn btn-toggle">{% if task.isCompleted %} Undo {% else %} Done {% endif %} </button>
+                    </form>
+                    <form action="{{ url_for('delete', id=task.id) }}" method="post">
+                        <button type="submit" class="btn btn-delete">Delete</button>
+                    </form>
+                </div>
+            </li>
+        {% endfor %}
+    {% else %}
+        <p class="empty-state">No Tasks!!</p>
+    {% endif %}
+    </ol>
+</section>
+<section class="add-section">
+    <form action="/add" method="post" class="task-form">
+        <input type="text" name="title" id="title" placeholder="Enter your task!" required>
+        <button type="submit">Add Task</button>
+    </form>
+
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script>
+    document.querySelectorAll('.complete-form').forEach(form => {
+        form.addEventListener('submit', e => {
+            if (form.dataset.done !== 'false') return;
+            e.preventDefault();
+
+            const rect = form.querySelector('button').getBoundingClientRect();
+            confetti({
+                particleCount: 120,
+                spread: 80,
+                origin: {
+                    x: (rect.left + rect.width / 2) / window.innerWidth,
+                    y: (rect.top + rect.height / 2) / window.innerHeight
+                },
+                colors: ['#00f0ff', '#8b5cf6', '#ff2e97']
+            });
+
+            setTimeout(() => form.submit(), 450);
+        });
+    });
+</script>
+{% endblock %}

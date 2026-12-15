@@ -1,0 +1,290 @@
+:root{
+    --bg: #05060f;
+    --cyan: #00f0ff;
+    --violet: #8b5cf6;
+    --pink: #ff2e97;
+    --text: #e6e9ff;
+    --muted: #6b7280;
+
+    --glass: rgba(255, 255, 255, 0.06);
+    --line: rgba(255, 255, 255, 0.12);
+
+    --danger: #ff4d6d;
+}
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 48px 16px;
+    background:
+        radial-gradient(1200px 600px at 15% -10%, rgba(139, 92, 246, 0.25), transparent 60%),
+        radial-gradient(900px 500px at 90% 110%, rgba(0, 240, 255, 0.18), transparent 60%),
+        var(--bg);
+}
+h1{
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    letter-spacing: 0.12rem;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, var(--cyan), var(--violet), var(--pink), var(--cyan));
+    background-size: 200% auto;
+    margin-bottom: 32px;
+    background-clip: text;
+    color: transparent;
+    animation: shine 6s linear infinite;
+    filter: drop-shadow(0 0 18px rgba(0, 240, 255, 0.35));
+}
+.orb{
+    position: fixed;
+    z-index: -1;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.45;
+    animation: float 14s ease-in-out infinite;
+}
+
+
+.o1{
+    width: 320px;
+    height: 320px;
+    background: var(--violet);
+    top: 15%;
+    right: 25%;
+}
+.o2{
+    width: 280px;
+    height: 280px;
+    background: var(--pink);
+    bottom: 10%;
+    left: 25%;
+    animation-delay: -3s;
+}
+.panel{
+    width: 100%;
+    max-width: 520px;
+    padding: 24px;
+    background: var(--glass);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    backdrop-filter: blur(16px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+.task-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+.task-item{
+    position: relative;
+    overflow:hidden;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px 14px 20px;
+    background: var(--glass);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    animation: rise 0.5s backwards;
+    animation-delay: calc(var(--i, 0) * 70ms);
+}
+.task-item::before{
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(var(--cyan), var(--violet));
+    box-shadow: 0 0 6px var(--cyan);
+}
+.task-item:hover {
+    transform: translateY(-3px);
+    border-color: rgba(0, 240, 255, 0.5);
+    box-shadow: 0 8px 30px rgba(0, 240, 255, 0.15);
+}
+.task-item.completed {
+    opacity: 0.55;
+}
+.task-item.completed::before {
+    background: var(--muted);
+    box-shadow: none;
+}
+.task-item.completed .task-title {
+    text-decoration: line-through;
+    color: var(--muted);
+}
+.task-title {
+    font-size: 1.05rem;
+    word-break: break-word;
+}
+.task-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+    margin-left: 12px;
+}
+.empty-state {
+    text-align: center;
+    margin: 12px 0 28px;
+    color: var(--pink);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-shadow: 0 0 14px var(--pink);
+}
+.btn{
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 7px 12px;
+    border-radius: 8px;
+    background: transparent;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.btn-toggle {
+    color: var(--cyan);
+    border: 1px solid var(--cyan);
+}
+.btn-toggle:hover {
+    background: var(--cyan);
+    color: var(--bg);
+    box-shadow: 0 0 16px var(--cyan);
+}
+.btn-delete {
+    color: var(--danger);
+    border: 1px solid var(--danger);
+}
+.btn-delete:hover {
+    background: var(--danger);
+    color: var(--bg);
+    box-shadow: 0 0 16px var(--danger);
+}
+.task-form {
+    display: flex;
+    gap: 8px;
+}
+.task-form input {
+    flex: 1;
+    padding: 12px 14px;
+    font: inherit;
+    color: var(--text);
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+.task-form input::placeholder {
+    color: var(--muted);
+}
+.task-form input:focus {
+    outline: none;
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.2), 0 0 20px rgba(0, 240, 255, 0.25);
+}
+.task-form button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 12px;
+    font: inherit;
+    font-weight: 700;
+    color: var(--bg);
+    background: linear-gradient(90deg, var(--cyan), var(--violet));
+    cursor: pointer;
+    transition: 0.2s;
+}
+.task-form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 24px rgba(139, 92, 246, 0.6);
+}
+button:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+}
+.flash {
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    border-radius: 10px;
+    border: 1px solid;
+    font-size: 0.9rem;
+    animation: rise 0.4s backwards;
+}
+.flash.success {
+    color: var(--cyan);
+    border-color: rgba(0, 240, 255, 0.4);
+    background: rgba(0, 240, 255, 0.08);
+}
+.flash.error {
+    color: var(--danger);
+    border-color: rgba(255, 77, 109, 0.4);
+    background: rgba(255, 77, 109, 0.08);
+}
+.progress {
+    margin-bottom: 20px;
+}
+.progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+.bar {
+    height: 8px;
+    border-radius: 99px;
+    background: var(--glass);
+    overflow: hidden;
+}
+.bar span {
+    display: block;
+    height: 100%;
+    width: var(--p, 0%);
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--cyan), var(--violet));
+    box-shadow: 0 0 14px var(--cyan);
+    animation: grow 0.9s backwards;
+}
+
+@keyframes float {
+    50% {
+        transform: translate(30px, 40px) scale(1.1);
+    }
+}
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+}
+@keyframes shine {
+    to {
+        background-position: 200% center;
+    }
+}
+
+@keyframes grow {
+    from {
+        width: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
