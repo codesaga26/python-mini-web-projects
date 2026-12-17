@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Note</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <h1 class="title">Edit Note</h1>
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+        <p class="{{ category }}">{{message}}</p>
+    {% endfor %}
+    <section class="note-add">
+        <form action="{{ url_for('main.edit',id=note.id) }}" method="post">
+            <input type="text" name="title" id="title" value="{{ note.title }}">
+            <textarea name="description" id="description">{{ note.description }}</textarea>
+            <button type="submit">Edit</button>
+        </form>
+    </section>
+</body>
+</html>

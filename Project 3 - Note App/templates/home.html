@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Note App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <h1 class="title">Your Notes</h1>
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+        <p class="{{ category }}">{{message}}</p>
+    {% endfor %}
+    <section class="note-add">
+        <form action="{{ url_for('main.add') }}" method="post">
+            <input type="text" name="title" placeholder="Heading of notes" required>
+            <textarea name="description" id="description"></textarea>
+            <button type="submit">Add Notes</button>
+        </form>
+    </section>
+    <section class="note-list">
+        {% if notes %}
+            {% for note in notes %}
+                <div class="note-card">
+                    <span class="note-title">{{ note.title }}</span>
+                    <div class="note-description">{{ note.description }}</div>
+                    <div class="note-actions">
+                        <a href="{{ url_for('main.edit', id=note.id) }}" class="btn btn-edit">Edit</a>
+                        <form action="{{ url_for('main.delete', id=note.id) }}" method="post">
+                            <button type="submit" class="btn btn-delete">Delete</button>
+                        </form>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+                <p>No tasks</p>
+        {% endif %}
+    </section>
+</body>
+</html>
